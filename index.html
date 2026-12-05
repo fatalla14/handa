@@ -1,0 +1,1594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub | Grade 10 English Reviewer</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #17243a;
+  line-height: 1.6;
+}
+
+header {
+  background: #101d35;
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #55c2ff;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #55c2ff;
+}
+
+.hero {
+  background: linear-gradient(135deg, #101d35, #174b79);
+  color: white;
+  padding: 75px 7%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #d5e8f8;
+}
+
+.hero button {
+  margin-top: 25px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #55c2ff;
+  color: #10223a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 25px 5%;
+  background: white;
+}
+
+.stat {
+  text-align: center;
+  min-width: 110px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: #1674b8;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 45px 6%;
+}
+
+.section-title {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.section-description {
+  color: #68758a;
+  margin-bottom: 25px;
+}
+
+.section {
+  scroll-margin-top: 20px;
+}
+
+.search-area {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.search-area input,
+.search-area select {
+  padding: 12px;
+  border: 1px solid #d5deea;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 180px;
+  background: white;
+}
+
+button {
+  cursor: pointer;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.lesson-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e4eaf2;
+  transition: .2s;
+}
+
+.lesson-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px #17243a15;
+}
+
+.lesson-card h3 {
+  margin-bottom: 8px;
+}
+
+.lesson-card p {
+  color: #68758a;
+  font-size: 14px;
+}
+
+.tag {
+  display: inline-block;
+  background: #e4f4ff;
+  color: #126da8;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.primary-btn {
+  background: #1674b8;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+.primary-btn:hover {
+  background: #105b91;
+}
+
+.lesson-reader {
+  background: white;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+  display: none;
+}
+
+.lesson-reader h3 {
+  margin-bottom: 12px;
+}
+
+.lesson-reader p,
+.lesson-reader li {
+  margin-bottom: 10px;
+}
+
+.lesson-reader ul {
+  padding-left: 22px;
+}
+
+.flashcard {
+  background: #172f50;
+  color: white;
+  border-radius: 15px;
+  padding: 35px 20px;
+  text-align: center;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.flashcard p {
+  color: #c9e5ff;
+  margin-top: 10px;
+}
+
+.flashcard-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.flashcard-controls button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #1674b8;
+  color: white;
+}
+
+.quiz-box {
+  background: white;
+  border: 1px solid #e1e8f0;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #f9fbfe;
+}
+
+.quiz-option:hover {
+  background: #e8f5ff;
+}
+
+.quiz-option.correct {
+  background: #dcfce7;
+  border-color: #22a05a;
+}
+
+.quiz-option.wrong {
+  background: #fee2e2;
+  border-color: #dc4444;
+}
+
+.feedback {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.feedback-form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e1e8f0;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #d5deea;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.feedback-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+footer {
+  background: #101d35;
+  color: #cbd8e8;
+  text-align: center;
+  padding: 25px;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 55px 6%;
+  }
+
+  .container {
+    padding: 35px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Study<span>Hub.</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#lessons">Lessons</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#quizzes">Quizzes</a>
+    <a href="#tips">Study Tips</a>
+    <a href="#contact">Feedback</a>
+  </nav>
+</header>
+
+<section class="hero section" id="home">
+  <h1>Grade 10 English Reviewer</h1>
+  <p>
+    Learn, review, and test your knowledge through interactive
+    lessons, flashcards, and quizzes. Your learning journey
+    starts here!
+  </p>
+  <button onclick="document.getElementById('lessons').scrollIntoView()">
+    Start Learning
+  </button>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <strong>16</strong>
+    Lessons
+  </div>
+  <div class="stat">
+    <strong>10</strong>
+    Flashcards
+  </div>
+  <div class="stat">
+    <strong>30</strong>
+    Quiz Questions
+  </div>
+  <div class="stat">
+    <strong>100%</strong>
+    Learning
+  </div>
+</div>
+
+<main>
+<section class="container section" id="lessons">
+  <h2 class="section-title">English Lessons</h2>
+  <p class="section-description">
+    Explore different Grade 10 English topics and strengthen
+    your understanding.
+  </p>
+
+  <div class="search-area">
+    <input
+      type="text"
+      id="lessonSearch"
+      placeholder="Search for a lesson..."
+      oninput="renderLessons()"
+    >
+
+    <select id="lessonCategory" onchange="renderLessons()">
+      <option value="all">All Categories</option>
+      <option value="Literature">Literature</option>
+      <option value="Grammar">Grammar</option>
+      <option value="Reading">Reading</option>
+      <option value="Communication">Communication</option>
+      <option value="Writing">Writing</option>
+    </select>
+  </div>
+
+  <div class="card-grid" id="lessonGrid"></div>
+
+  <div class="lesson-reader" id="lessonReader"></div>
+</section>
+
+<section class="container section" id="flashcards">
+  <h2 class="section-title">Flashcards</h2>
+  <p class="section-description">
+    Test your memory by flipping through these English concepts.
+  </p>
+
+  <div class="flashcard" onclick="flipCard()">
+    <h3 id="flashcardQuestion">Loading...</h3>
+    <p id="flashcardAnswer">Tap to reveal the answer.</p>
+  </div>
+
+  <div class="flashcard-controls">
+    <button onclick="previousCard()">Previous</button>
+    <button onclick="flipCard()">Flip Card</button>
+    <button onclick="nextCard()">Next</button>
+  </div>
+</section>
+
+<!-- GRADE 10 ENGLISH LESSON CONTENT -->
+
+<section class="container section" id="tips">
+  <h2 class="section-title">Study Tips</h2>
+  <p class="section-description">
+    Simple habits to help you become a better English learner.
+  </p>
+
+  <div class="card-grid">
+    <div class="lesson-card">
+      <h3>Read Every Day</h3>
+      <p>Read books, articles, and short stories to improve your vocabulary and comprehension.</p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>Take Notes</h3>
+      <p>Write down important definitions, examples, and concepts from every lesson.</p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>Practice Grammar</h3>
+      <p>Review sentence structures, verb tenses, and grammar rules regularly.</p>
+    </div>
+
+    <div class="lesson-card">
+      <h3>Test Yourself</h3>
+      <p>Answer practice questions to discover which topics you need to review.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const lessons = [
+{
+title:"Figures of Speech",
+category:"Literature",
+description:"Understand figurative language and how writers make their expressions meaningful.",
+content:`
+<h3>Lesson #1</h3>
+<p>Figures of speech are expressions that use words in creative or non-literal ways to communicate ideas, emotions, and descriptions.</p>
+<ul>
+<li><b>Simile:</b> Compares two things using like or as. Example: Her voice is like music.</li>
+<li><b>Metaphor:</b> Directly compares two unlike things. Example: Time is a thief.</li>
+<li><b>Personification:</b> Gives human qualities to non-human things. Example: The wind whispered.</li>
+<li><b>Hyperbole:</b> Uses exaggeration. Example: I've told you a million times.</li>
+<li><b>Irony:</b> A contrast between expectation and reality.</li>
+</ul>
+<p><b>Remember:</b> Figures of speech make writing more expressive and interesting.</p>`
+},
+{
+title:"Afro-Asian Literature",
+category:"Literature",
+description:"Explore literary works, traditions, and cultures from Africa and Asia.",
+content:`
+<h3>Lesson #2</h3>
+<p>Afro-Asian literature includes written and oral works from African and Asian cultures. These works reflect history, beliefs, traditions, and human experiences.</p>
+<ul>
+<li><b>Folktales:</b> Traditional stories passed from generation to generation.</li>
+<li><b>Myths:</b> Stories explaining beliefs, origins, or natural events.</li>
+<li><b>Fables:</b> Short stories that often teach a moral lesson.</li>
+<li><b>Poetry:</b> Literary writing that uses rhythm, imagery, and emotion.</li>
+</ul>
+<p><b>Important themes:</b> Family, identity, courage, tradition, conflict, and community.</p>`
+},
+{
+title:"Poetry: Elements and Forms",
+category:"Literature",
+description:"Learn about imagery, rhyme, rhythm, stanzas, and different poetry forms.",
+content:`
+<h3>Lesson #3</h3>
+<p>Poetry is a form of literature that expresses thoughts and emotions through carefully chosen words.</p>
+<ul>
+<li><b>Rhyme:</b> Similar sounds at the ends of words.</li>
+<li><b>Rhythm:</b> The beat or flow of a poem.</li>
+<li><b>Stanza:</b> A group of lines in a poem.</li>
+<li><b>Imagery:</b> Language that appeals to the senses.</li>
+<li><b>Theme:</b> The central message or idea.</li>
+</ul>
+<p><b>Common forms:</b> Haiku, sonnet, free verse, and narrative poetry.</p>`
+},
+{
+title:"Drama and One-Act Plays",
+category:"Literature",
+description:"Understand dramatic elements, characters, dialogue, and stage directions.",
+content:`
+<h3>Lesson #4</h3>
+<p>Drama is a literary form written to be performed by actors before an audience.</p>
+<ul>
+<li><b>Plot:</b> The sequence of events.</li>
+<li><b>Characters:</b> People represented in the play.</li>
+<li><b>Dialogue:</b> Conversation between characters.</li>
+<li><b>Setting:</b> Time and place of the story.</li>
+<li><b>Stage directions:</b> Instructions for actors and production.</li>
+<li><b>Conflict:</b> The struggle or problem in the play.</li>
+</ul>
+<p>A one-act play presents its story in a single act, usually focusing on one main conflict.</p>`
+},
+{
+title:"Theme, Plot and Characterization",
+category:"Literature",
+description:"Identify the main message, story structure, and development of characters.",
+content:`
+<h3>Lesson #5</h3>
+<ul>
+<li><b>Theme:</b> The central message or lesson of a literary work.</li>
+<li><b>Plot:</b> The sequence of events in a story.</li>
+<li><b>Characterization:</b> How an author presents and develops characters.</li>
+</ul>
+<p><b>Parts of a plot:</b></p>
+<ol>
+<li>Exposition – introduces the characters and setting.</li>
+<li>Rising action – develops the conflict.</li>
+<li>Climax – the most intense turning point.</li>
+<li>Falling action – events after the climax.</li>
+<li>Resolution – concludes the story.</li>
+</ol>`
+},
+{
+title:"Context Clues and Vocabulary",
+category:"Reading",
+description:"Discover the meaning of unfamiliar words through surrounding information.",
+content:`
+<h3>Lesson #6</h3>
+<p>Context clues are hints found in nearby words or sentences that help readers understand unfamiliar vocabulary.</p>
+<ul>
+<li><b>Definition clue:</b> The meaning is directly explained.</li>
+<li><b>Synonym clue:</b> A similar word provides a hint.</li>
+<li><b>Antonym clue:</b> An opposite word gives a hint.</li>
+<li><b>Example clue:</b> Examples help explain the word.</li>
+<li><b>Inference clue:</b> Readers use surrounding details to understand the meaning.</li>
+</ul>
+<p><b>Example:</b> The room was enormous, meaning it was very large.</p>`
+},
+{
+title:"Critical Reading and Evaluating Texts",
+category:"Reading",
+description:"Analyze information, recognize bias, and distinguish facts from opinions.",
+content:`
+<h3>Lesson #7</h3>
+<p>Critical reading means carefully examining a text instead of simply accepting everything written in it.</p>
+<ul>
+<li><b>Fact:</b> A statement that can be verified.</li>
+<li><b>Opinion:</b> A personal belief or judgment.</li>
+<li><b>Bias:</b> A preference that may affect fairness.</li>
+<li><b>Evidence:</b> Information used to support a claim.</li>
+<li><b>Inference:</b> A conclusion based on available clues.</li>
+</ul>
+<p>Always examine the author's purpose, supporting evidence, and reliability of information.</p>`
+},
+{
+title:"Argumentative and Persuasive Texts",
+category:"Writing",
+description:"Learn how writers support claims and influence readers.",
+content:`
+<h3>Lesson #8</h3>
+<p>These texts aim to influence readers through claims, reasons, and supporting evidence.</p>
+<ul>
+<li><b>Claim:</b> The main position or argument.</li>
+<li><b>Evidence:</b> Facts, examples, or research supporting the claim.</li>
+<li><b>Reasoning:</b> Explains how evidence supports the claim.</li>
+<li><b>Counterargument:</b> An opposing viewpoint.</li>
+<li><b>Rebuttal:</b> A response to an opposing argument.</li>
+</ul>
+<p>A strong argument is clear, logical, respectful, and supported by reliable evidence.</p>`
+},
+{
+title:"Essay Structure and Paragraph Unity",
+category:"Writing",
+description:"Organize ideas into clear introductions, body paragraphs, and conclusions.",
+content:`
+<h3>Lesson #9</h3>
+<p>An essay is a written composition that presents information, ideas, or arguments about a topic.</p>
+<ul>
+<li><b>Introduction:</b> Presents the topic and thesis statement.</li>
+<li><b>Body:</b> Explains ideas with details and evidence.</li>
+<li><b>Conclusion:</b> Summarizes the main points.</li>
+</ul>
+<p><b>Paragraph unity</b> means every sentence in a paragraph supports its main idea.</p>
+<p><b>Tip:</b> Use topic sentences and transitions to connect your ideas.</p>`
+},
+{
+title:"Modals and Degrees of Certainty",
+category:"Grammar",
+description:"Understand modal verbs and how they express possibility, ability, permission, and obligation.",
+content:`
+<h3>Lesson #10</h3>
+<p>Modal verbs are helping verbs that express different attitudes or levels of certainty.</p>
+<ul>
+<li><b>Can:</b> Ability or possibility.</li>
+<li><b>Could:</b> Past ability or possibility.</li>
+<li><b>May:</b> Permission or possibility.</li>
+<li><b>Might:</b> A weaker possibility.</li>
+<li><b>Must:</b> Strong obligation or logical certainty.</li>
+<li><b>Should:</b> Advice or recommendation.</li>
+</ul>
+<p><b>Example:</b> You should review your lessons before the examination.</p>`
+},
+{
+title:"Conditionals",
+category:"Grammar",
+description:"Study conditional sentences and how they express real or imagined situations.",
+content:`
+<h3>Lesson #11</h3>
+<p>Conditional sentences express situations and their possible results.</p>
+<ul>
+<li><b>Zero conditional:</b> General truths. If you heat ice, it melts.</li>
+<li><b>First conditional:</b> Real future possibilities. If it rains, I will stay home.</li>
+<li><b>Second conditional:</b> Imaginary situations. If I had wings, I would fly.</li>
+<li><b>Third conditional:</b> Imaginary past situations. If I had studied, I would have passed.</li>
+</ul>
+<p>Conditional sentences commonly use if-clauses and result clauses.</p>`
+},
+{
+title:"Active and Passive Voice",
+category:"Grammar",
+description:"Recognize whether the subject performs or receives an action.",
+content:`
+<h3>Lesson #12</h3>
+<p><b>Active voice:</b> The subject performs the action.</p>
+<p>Example: The student wrote the essay.</p>
+<p><b>Passive voice:</b> The subject receives the action.</p>
+<p>Example: The essay was written by the student.</p>
+<p>Passive voice commonly uses a form of the verb 'be' followed by a past participle.</p>
+<p>Use active voice for direct sentences and passive voice when the receiver of an action is more important.</p>`
+},
+{
+title:"Direct and Reported Speech",
+category:"Grammar",
+description:"Learn how to quote exact words and report what someone said.",
+content:`
+<h3>Lesson #13</h3>
+<p><b>Direct speech</b> uses the exact words spoken by someone.</p>
+<p>Example: Ana said, "I am happy."</p>
+<p><b>Reported speech</b> tells what someone said without quoting the exact words.</p>
+<p>Example: Ana said that she was happy.</p>
+<ul>
+<li>Pronouns may change.</li>
+<li>Verb tenses may change.</li>
+<li>Time and place expressions may change.</li>
+</ul>`
+},
+{
+title:"Cohesive Devices and Transitions",
+category:"Writing",
+description:"Connect sentences and paragraphs using appropriate linking words.",
+content:`
+<h3>Lesson #14</h3>
+<p>Cohesive devices help ideas connect smoothly and make writing easier to understand.</p>
+<ul>
+<li><b>Addition:</b> Furthermore, moreover, also.</li>
+<li><b>Contrast:</b> However, although, on the other hand.</li>
+<li><b>Cause and effect:</b> Therefore, consequently, because.</li>
+<li><b>Sequence:</b> First, next, finally.</li>
+<li><b>Example:</b> For example, for instance.</li>
+</ul>
+<p>Choose transitions that accurately show the relationship between your ideas.</p>`
+},
+{
+title:"Oral Communication and Speech",
+category:"Communication",
+description:"Improve speaking skills, delivery, listening, and audience awareness.",
+content:`
+<h3>Lesson #15</h3>
+<p>Oral communication involves sharing information and ideas through spoken language.</p>
+<ul>
+<li><b>Verbal communication:</b> The words we speak.</li>
+<li><b>Nonverbal communication:</b> Gestures, facial expressions, and posture.</li>
+<li><b>Voice modulation:</b> Changes in pitch, tone, and volume.</li>
+<li><b>Eye contact:</b> Helps establish connection with listeners.</li>
+<li><b>Active listening:</b> Paying attention and responding appropriately.</li>
+</ul>
+<p>Good speakers organize their ideas, speak clearly, and consider their audience.</p>`
+},
+{
+title:"Research Skills and Source Credibility",
+category:"Reading",
+description:"Learn to gather information and evaluate whether sources are trustworthy.",
+content:`
+<h3>Lesson #16</h3>
+<p>Research involves gathering and examining information to answer questions or understand a topic.</p>
+<ul>
+<li><b>Primary source:</b> Original information, such as interviews and historical documents.</li>
+<li><b>Secondary source:</b> Information that analyzes or discusses primary sources.</li>
+<li><b>Credibility:</b> How trustworthy a source is.</li>
+<li><b>Bias:</b> A viewpoint that may affect objectivity.</li>
+<li><b>Citation:</b> Acknowledging the source of information.</li>
+</ul>
+<p>Check the author's qualifications, publication date, evidence, and publisher before trusting a source.</p>`
+}
+];
+
+function renderLessons() {
+  const grid = document.getElementById("lessonGrid");
+  const search = document.getElementById("lessonSearch").value.toLowerCase();
+  const category = document.getElementById("lessonCategory").value;
+
+  const filtered = lessons.filter(lesson => {
+    const matchesSearch =
+      lesson.title.toLowerCase().includes(search) ||
+      lesson.description.toLowerCase().includes(search);
+
+    const matchesCategory =
+      category === "all" || lesson.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  grid.innerHTML = "";
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "<p>No lessons found. Try another search.</p>";
+    return;
+  }
+
+  filtered.forEach((lesson) => {
+    const index = lessons.indexOf(lesson);
+
+    const card = document.createElement("div");
+    card.className = "lesson-card";
+
+    card.innerHTML = `
+      <span class="tag">${lesson.category}</span>
+      <h3>${lesson.title}</h3>
+      <p>${lesson.description}</p>
+      <button class="primary-btn" onclick="openLesson(${index})">
+        Read Lesson
+      </button>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+function openLesson(index) {
+  const lesson = lessons[index];
+  const reader = document.getElementById("lessonReader");
+
+  reader.style.display = "block";
+
+  reader.innerHTML = `
+    <h3>${lesson.title}</h3>
+    ${lesson.content}
+    <button class="primary-btn" onclick="closeLesson()">
+      Close Lesson
+    </button>
+  `;
+
+  reader.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function closeLesson() {
+  document.getElementById("lessonReader").style.display = "none";
+}
+
+renderLessons();
+
+// =====================================
+// PART 3: INTERACTIVE FLASHCARDS
+// =====================================
+
+const flashcards = [
+  {
+    question: "What is a simile?",
+    answer: "A comparison between two things using 'like' or 'as'."
+  },
+  {
+    question: "What is a metaphor?",
+    answer: "A direct comparison between two unlike things without using 'like' or 'as'."
+  },
+  {
+    question: "What is personification?",
+    answer: "Giving human qualities or actions to non-human objects or ideas."
+  },
+  {
+    question: "What is the theme of a story?",
+    answer: "The central message or main idea that a literary work communicates."
+  },
+  {
+    question: "What is a stanza?",
+    answer: "A group of lines in a poem, usually separated by a space."
+  },
+  {
+    question: "What is an adjective?",
+    answer: "A word that describes a noun or pronoun."
+  },
+  {
+    question: "What is an adverb?",
+    answer: "A word that modifies a verb, adjective, or another adverb."
+  },
+  {
+    question: "What is a thesis statement?",
+    answer: "A sentence that presents the main argument or central idea of an essay."
+  },
+  {
+    question: "What is active voice?",
+    answer: "A sentence structure in which the subject performs the action."
+  },
+  {
+    question: "What is an inference?",
+    answer: "A conclusion reached by using clues and prior knowledge."
+  }
+];
+
+let currentCard = 0;
+let cardFlipped = false;
+
+function showCard() {
+  const question = document.getElementById("flashcardQuestion");
+  const answer = document.getElementById("flashcardAnswer");
+
+  if (!question || !answer) return;
+
+  cardFlipped = false;
+
+  question.textContent = flashcards[currentCard].question;
+  answer.textContent = "Tap the card or press Flip Card to reveal the answer.";
+
+  document.querySelector(".flashcard").style.background = "#172f50";
+}
+
+function flipCard() {
+  const question = document.getElementById("flashcardQuestion");
+  const answer = document.getElementById("flashcardAnswer");
+
+  if (!question || !answer) return;
+
+  cardFlipped = !cardFlipped;
+
+  if (cardFlipped) {
+    question.textContent = "Answer";
+    answer.textContent = flashcards[currentCard].answer;
+
+    document.querySelector(".flashcard").style.background = "#1674b8";
+  } else {
+    question.textContent = flashcards[currentCard].question;
+    answer.textContent = "Tap the card or press Flip Card to reveal the answer.";
+
+    document.querySelector(".flashcard").style.background = "#172f50";
+  }
+}
+
+function nextCard() {
+  currentCard++;
+
+  if (currentCard >= flashcards.length) {
+    currentCard = 0;
+  }
+
+  showCard();
+}
+
+function previousCard() {
+  currentCard--;
+
+  if (currentCard < 0) {
+    currentCard = flashcards.length - 1;
+  }
+
+  showCard();
+}
+
+// Display the first flashcard
+showCard();
+
+// =====================================
+// PART 4: INTERACTIVE QUIZZES
+// =====================================
+
+const quizSets = [
+{
+  title: "Mixed English Quiz",
+  questions: [
+    {
+      q: "Which figure of speech compares two things using 'like' or 'as'?",
+      options: ["Metaphor", "Simile", "Irony", "Hyperbole"],
+      answer: 1,
+      explanation: "A simile uses 'like' or 'as' to compare two things."
+    },
+    {
+      q: "What is the central message of a story called?",
+      options: ["Setting", "Plot", "Theme", "Dialogue"],
+      answer: 2,
+      explanation: "The theme is the central message or idea of a story."
+    },
+    {
+      q: "Which is an example of personification?",
+      options: [
+        "He runs like the wind.",
+        "The stars danced in the sky.",
+        "She is a shining star.",
+        "I waited forever."
+      ],
+      answer: 1,
+      explanation: "Stars cannot literally dance. This gives them a human action."
+    },
+    {
+      q: "What do we call a group of lines in a poem?",
+      options: ["Chapter", "Paragraph", "Stanza", "Scene"],
+      answer: 2,
+      explanation: "A stanza is a group of lines in a poem."
+    },
+    {
+      q: "Which part of a story introduces the characters and setting?",
+      options: ["Climax", "Exposition", "Resolution", "Falling action"],
+      answer: 1,
+      explanation: "The exposition introduces the story's characters, setting, and background."
+    },
+    {
+      q: "What is a conclusion based on clues and evidence called?",
+      options: ["Inference", "Opinion", "Dialogue", "Conflict"],
+      answer: 0,
+      explanation: "An inference is a conclusion reached using clues and prior knowledge."
+    },
+    {
+      q: "Which word is an antonym of 'generous'?",
+      options: ["Kind", "Giving", "Selfish", "Helpful"],
+      answer: 2,
+      explanation: "Selfish is an opposite of generous."
+    },
+    {
+      q: "What is the main purpose of a thesis statement?",
+      options: [
+        "To introduce a character",
+        "To present the main idea or argument",
+        "To end a story",
+        "To list vocabulary"
+      ],
+      answer: 1,
+      explanation: "A thesis statement presents the main point of an essay."
+    },
+    {
+      q: "Which is a type of poetry?",
+      options: ["Haiku", "Novel", "Editorial", "Biography"],
+      answer: 0,
+      explanation: "A haiku is a traditional Japanese poetic form."
+    },
+    {
+      q: "What is a literary work written for stage performance called?",
+      options: ["Essay", "Drama", "Article", "Report"],
+      answer: 1,
+      explanation: "Drama is written to be performed by actors."
+    }
+  ]
+},
+
+{
+  title: "Grammar Quiz",
+  questions: [
+    {
+      q: "Which word is an adjective in this sentence: 'The beautiful garden is peaceful.'?",
+      options: ["Garden", "Is", "Beautiful", "Peaceful"],
+      answer: 2,
+      explanation: "'Beautiful' describes the noun 'garden'."
+    },
+    {
+      q: "Which sentence uses correct subject-verb agreement?",
+      options: [
+        "She walk to school.",
+        "They walks to school.",
+        "He walks to school.",
+        "I walks to school."
+      ],
+      answer: 2,
+      explanation: "The singular subject 'He' uses the verb 'walks'."
+    },
+    {
+      q: "Which is a modal verb?",
+      options: ["Beautiful", "Should", "Quickly", "House"],
+      answer: 1,
+      explanation: "'Should' is a modal verb used for advice or recommendation."
+    },
+    {
+      q: "Which sentence is in passive voice?",
+      options: [
+        "Maria wrote the letter.",
+        "The letter was written by Maria.",
+        "Maria is writing.",
+        "Maria writes letters."
+      ],
+      answer: 1,
+      explanation: "The subject 'letter' receives the action."
+    },
+    {
+      q: "Which word is an adverb?",
+      options: ["Carefully", "Careful", "Care", "Caring"],
+      answer: 0,
+      explanation: "'Carefully' is an adverb describing how an action is performed."
+    },
+    {
+      q: "Complete the sentence: If I study, I _____ pass.",
+      options: ["would", "will", "would have", "had"],
+      answer: 1,
+      explanation: "The first conditional uses 'if + present simple' and 'will + base verb'."
+    },
+    {
+      q: "Which transition word shows contrast?",
+      options: ["Furthermore", "Therefore", "However", "Finally"],
+      answer: 2,
+      explanation: "'However' introduces a contrasting idea."
+    },
+    {
+      q: "Which sentence uses correct punctuation?",
+      options: [
+        "Where are you going.",
+        "Where are you going?",
+        "Where are you going!",
+        "Where are you going,"
+      ],
+      answer: 1,
+      explanation: "A direct question ends with a question mark."
+    },
+    {
+      q: "Which is an example of direct speech?",
+      options: [
+        "He said that he was tired.",
+        "She explained that she was busy.",
+        "Mark said, 'I am ready.'",
+        "They told us they were leaving."
+      ],
+      answer: 2,
+      explanation: "Direct speech quotes the exact words spoken."
+    },
+    {
+      q: "Which word is a conjunction?",
+      options: ["And", "Beautiful", "Quickly", "School"],
+      answer: 0,
+      explanation: "'And' connects words, phrases, or clauses."
+    }
+  ]
+},
+
+{
+  title: "Literature and Reading Quiz",
+  questions: [
+    {
+      q: "What is the main character in a story called?",
+      options: ["Antagonist", "Protagonist", "Narrator", "Audience"],
+      answer: 1,
+      explanation: "The protagonist is the main character."
+    },
+    {
+      q: "What is the struggle between opposing forces called?",
+      options: ["Conflict", "Theme", "Setting", "Rhyme"],
+      answer: 0,
+      explanation: "Conflict is the struggle or problem in a literary work."
+    },
+    {
+      q: "What is the highest point of tension in a story?",
+      options: ["Exposition", "Resolution", "Climax", "Introduction"],
+      answer: 2,
+      explanation: "The climax is the most intense turning point of the plot."
+    },
+    {
+      q: "Which source is considered a primary source?",
+      options: [
+        "A personal interview",
+        "A textbook summary",
+        "A review article",
+        "An encyclopedia entry"
+      ],
+      answer: 0,
+      explanation: "An interview can provide original, firsthand information."
+    },
+    {
+      q: "What does bias mean?",
+      options: [
+        "A balanced explanation",
+        "A personal preference that affects fairness",
+        "A verified fact",
+        "A type of poem"
+      ],
+      answer: 1,
+      explanation: "Bias is a preference or viewpoint that can affect objectivity."
+    },
+    {
+      q: "What is the setting of a story?",
+      options: [
+        "The main lesson",
+        "The time and place",
+        "The central conflict",
+        "The ending"
+      ],
+      answer: 1,
+      explanation: "Setting refers to when and where a story happens."
+    },
+    {
+      q: "Which is an example of a fact?",
+      options: [
+        "English is the best subject.",
+        "Reading is boring.",
+        "A week has seven days.",
+        "Blue is the prettiest color."
+      ],
+      answer: 2,
+      explanation: "A week having seven days is a verifiable statement."
+    },
+    {
+      q: "What is the purpose of evidence in an argument?",
+      options: [
+        "To confuse readers",
+        "To support a claim",
+        "To replace the conclusion",
+        "To create fictional characters"
+      ],
+      answer: 1,
+      explanation: "Evidence supports an argument and makes it more convincing."
+    },
+    {
+      q: "What is a fable?",
+      options: [
+        "A short story that teaches a moral lesson",
+        "A scientific report",
+        "A news article",
+        "A historical document"
+      ],
+      answer: 0,
+      explanation: "Fables often use animals as characters and teach moral lessons."
+    },
+    {
+      q: "What should you check when evaluating an online source?",
+      options: [
+        "Only its colors",
+        "Only its title",
+        "Author, date, evidence, and publisher",
+        "Number of pictures"
+      ],
+      answer: 2,
+      explanation: "These details help determine whether a source is trustworthy."   
+      }
+    ]
+  }
+];
+// Current quiz information
+let currentQuiz = 0;
+let currentQuestion = 0;
+let quizScore = 0;
+let quizFinished = false;
+
+// Create quiz area
+const quizSection = document.createElement("section");
+quizSection.className = "container section";
+quizSection.id = "quizzes";
+
+quizSection.innerHTML = `
+  <h2 class="section-title">Knowledge Check</h2>
+  <p class="section-description">
+    Challenge yourself with these Grade 10 English quizzes!
+  </p>
+
+  <div class="search-area" id="quizSelection"></div>
+
+  <div class="quiz-box" id="quizContent">
+    <h3>Select a quiz to begin.</h3>
+    <p>Choose one of the quiz categories above.</p>
+  </div>
+`;
+
+document.querySelector("main").appendChild(quizSection);
+
+// Display quiz selection buttons
+function renderQuizSelection() {
+  const selection = document.getElementById("quizSelection");
+
+  selection.innerHTML = "";
+
+  quizSets.forEach((quiz, index) => {
+    const button = document.createElement("button");
+
+    button.className = "primary-btn";
+    button.textContent = quiz.title;
+
+    button.onclick = () => startQuiz(index);
+
+    selection.appendChild(button);
+  });
+}
+
+// Start a selected quiz
+function startQuiz(index) {
+  currentQuiz = index;
+  currentQuestion = 0;
+  quizScore = 0;
+  quizFinished = false;
+
+  showQuestion();
+}
+
+// Display the current question
+function showQuestion() {
+  const quiz = quizSets[currentQuiz];
+  const question = quiz.questions[currentQuestion];
+  const content = document.getElementById("quizContent");
+
+  content.innerHTML = `
+    <p><b>${quiz.title}</b></p>
+
+    <p>
+      Question ${currentQuestion + 1}
+      of ${quiz.questions.length}
+    </p>
+
+    <div style="
+      height:8px;
+      background:#e3eaf2;
+      border-radius:20px;
+      margin:15px 0;
+    ">
+      <div style="
+        height:8px;
+        width:${((currentQuestion + 1) / quiz.questions.length) * 100}%;
+        background:#1674b8;
+        border-radius:20px;
+      "></div>
+    </div>
+
+    <h3>${question.q}</h3>
+
+    <div id="quizOptions"></div>
+
+    <p id="quizFeedback" class="feedback"></p>
+
+    <button
+      id="nextQuestionBtn"
+      class="primary-btn"
+      style="display:none"
+      onclick="nextQuestion()"
+    >
+      Next Question
+    </button>
+  `;
+
+  const options = document.getElementById("quizOptions");
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.onclick = () => checkAnswer(index);
+
+    options.appendChild(button);
+  });
+}
+
+// Check the selected answer
+function checkAnswer(selected) {
+  if (quizFinished) return;
+
+  const question = quizSets[currentQuiz].questions[currentQuestion];
+  const buttons = document.querySelectorAll(".quiz-option");
+  const feedback = document.getElementById("quizFeedback");
+
+  buttons.forEach(button => {
+    button.disabled = true;
+  });
+
+  if (selected === question.answer) {
+    quizScore++;
+
+    buttons[selected].classList.add("correct");
+
+    feedback.textContent =
+      "Correct! " + question.explanation;
+
+    feedback.style.color = "#15803d";
+  } else {
+    buttons[selected].classList.add("wrong");
+    buttons[question.answer].classList.add("correct");
+
+    feedback.textContent =
+      "Not quite. " + question.explanation;
+
+    feedback.style.color = "#dc4444";
+  }
+
+  document.getElementById("nextQuestionBtn").style.display =
+    "inline-block";
+}
+
+// Move to the next question
+function nextQuestion() {
+  currentQuestion++;
+
+  if (
+    currentQuestion >=
+    quizSets[currentQuiz].questions.length
+  ) {
+    showQuizResult();
+  } else {
+    showQuestion();
+  }
+}
+
+// Show the final score
+function showQuizResult() {
+  quizFinished = true;
+
+  const total = quizSets[currentQuiz].questions.length;
+  const percentage = Math.round((quizScore / total) * 100);
+
+  let message = "";
+
+  if (percentage === 100) {
+    message = "Perfect score! Excellent work!";
+  } else if (percentage >= 80) {
+    message = "Great job! You understand this topic well.";
+  } else if (percentage >= 60) {
+    message = "Good effort! Keep practicing.";
+  } else {
+    message = "Keep reviewing. You can improve with practice!";
+  }
+
+  document.getElementById("quizContent").innerHTML = `
+    <h2>Quiz Completed!</h2>
+
+    <h3 style="margin-top:15px">
+      ${quizSets[currentQuiz].title}
+    </h3>
+
+    <h1 style="
+      color:#1674b8;
+      font-size:45px;
+      margin:15px 0;
+    ">
+      ${quizScore}/${total}
+    </h1>
+
+    <h3>${percentage}%</h3>
+
+    <p style="margin:12px 0">${message}</p>
+
+    <button
+      class="primary-btn"
+      onclick="startQuiz(currentQuiz)"
+    >
+      Try Again
+    </button>
+  `;
+}
+
+// Initialize quiz buttons
+renderQuizSelection();
+
+// =====================================
+// PART 5: FEEDBACK AND CONTACTS
+// =====================================
+
+// Create feedback section
+const feedbackSection = document.createElement("section");
+
+feedbackSection.className = "container section";
+feedbackSection.id = "contact";
+
+feedbackSection.innerHTML = `
+  <h2 class="section-title">Feedback and Contact</h2>
+
+  <p class="section-description">
+    Help us improve StudyHub! Send us your suggestions,
+    questions, or comments about the website.
+  </p>
+
+  <div class="feedback-form">
+
+    <form id="feedbackForm">
+
+      <label for="feedbackName">Your Name</label>
+      <input
+        type="text"
+        id="feedbackName"
+        placeholder="Enter your name"
+        required
+      >
+
+      <label for="feedbackEmail">Your Email</label>
+      <input
+        type="email"
+        id="feedbackEmail"
+        placeholder="Enter your email address"
+        required
+      >
+
+      <label for="feedbackType">Feedback Category</label>
+      <select
+        id="feedbackType"
+        style="
+          width:100%;
+          padding:12px;
+          margin:8px 0 15px;
+          border:1px solid #d5deea;
+          border-radius:8px;
+        "
+      >
+        <option>General Feedback</option>
+        <option>Report a Problem</option>
+        <option>Suggest a Lesson</option>
+        <option>Suggest a Quiz</option>
+        <option>Other</option>
+      </select>
+
+      <label for="feedbackMessage">Your Message</label>
+      <textarea
+        id="feedbackMessage"
+        placeholder="Write your feedback here..."
+        required
+      ></textarea>
+
+      <button
+        type="submit"
+        class="primary-btn"
+      >
+        Send Feedback
+      </button>
+
+    </form>
+
+    <p id="feedbackStatus"
+       style="margin-top:15px;color:#1674b8">
+    </p>
+
+  </div>
+
+  <div style="margin-top:30px">
+    <h3>Contact Information</h3>
+
+    <p style="margin-top:10px">
+      <b>Website:</b> StudyHub - Grade 10 English Reviewer
+    </p>
+
+    <p>
+      <b>Email:</b>
+      <span id="contactEmailDisplay">
+        studyhub.feedback@gmail.com
+      </span>
+    </p>
+
+    <p>
+      <b>Purpose:</b>
+      Educational learning and academic review.
+    </p>
+  </div>
+`;
+
+document.querySelector("main").appendChild(feedbackSection);
+
+// IMPORTANT:
+// Replace this placeholder with your actual email address.
+const feedbackEmail = "studyhub.feedback@example.com";
+
+// Display contact email
+document.getElementById("contactEmailDisplay").textContent =
+  feedbackEmail;
+
+// Feedback form submission
+document.getElementById("feedbackForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    const name =
+      document.getElementById("feedbackName").value;
+
+    const email =
+      document.getElementById("feedbackEmail").value;
+
+    const type =
+      document.getElementById("feedbackType").value;
+
+    const message =
+      document.getElementById("feedbackMessage").value;
+
+    const subject = encodeURIComponent(
+      "StudyHub Feedback: " + type
+    );
+
+    const body = encodeURIComponent(
+      "Name: " + name +
+      "\nEmail: " + email +
+      "\nCategory: " + type +
+      "\n\nMessage:\n" + message
+    );
+
+    const mailLink =
+      "mailto:" + feedbackEmail +
+      "?subject=" + subject +
+      "&body=" + body;
+
+    document.getElementById("feedbackStatus").textContent =
+      "Opening your email application...";
+
+    window.location.href = mailLink;
+  }
+);
+
+// =====================================
+// WEBSITE FOOTER
+// =====================================
+
+const footer = document.createElement("footer");
+
+footer.innerHTML = `
+  <h3 style="color:white;margin-bottom:8px">
+    StudyHub.
+  </h3>
+
+  <p>
+    Learn. Practice. Improve.
+  </p>
+
+  <p style="margin-top:10px;font-size:13px">
+    Grade 10 English Reviewer
+  </p>
+
+  <p style="margin-top:12px;font-size:12px">
+    © ${new Date().getFullYear()} StudyHub.
+    All Rights Reserved.
+  </p>
+
+  <p style="margin-top:8px;font-size:12px">
+    Created for educational purposes.
+  </p>
+
+  <button
+    onclick="window.scrollTo({
+      top:0,
+      behavior:'smooth'
+    })"
+    style="
+      margin-top:15px;
+      padding:10px 18px;
+      border:none;
+      border-radius:7px;
+      background:#55c2ff;
+      color:#10223a;
+      font-weight:bold;
+    "
+  >
+    Back to Top ↑
+  </button>
+`;
+
+document.body.appendChild(footer);
+
+// =====================================
+// FINAL WEBSITE INITIALIZATION
+// =====================================
+
+console.log("StudyHub successfully loaded!");
+
+</script>
+</body>
+</html>
